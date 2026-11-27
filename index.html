@@ -38,12 +38,49 @@
         <!-- 3.Sobre -->
          <section id="sobre">
              <h2>Sobre esta pagina: </h2>
-             <p>1</p>
-                 <p>2</p>
-             <!-- lista -->
-             <ol></ol>
+             
+             <figure> <!--Falta imagen-->
+                <img src="" alt="">
+                
+                <figcaption> 
+
+                </figcaption>
+             </figure>
+
+            <p>
+                <strong>Front-End Quickstart</strong> es una guía
+                introductoria diseñada para personas interesadas
+                en comenzar a desarrollar páginas web. Su propósito
+                es facilitar el acceso a herramientas y recursos
+                educativos desde un mismo lugar.
+            </p>
+
+            <p>
+                Esta página presenta una <em>ruta de aprendizaje</em>
+                que comienza con la preparación de herramientas
+                de desarrollo y continúa con los fundamentos
+                de HTML, CSS y JavaScript.
+
+            </p>
+
+            <h3>¿Qué aprenderás?</h3>
+            
+            <ul>
+                <li>Estructuracion páginas web con HTML.</li>
+                <li>Diseñar interfaces utilizando CSS.</li>
+                <li>Crear interactividad con JavaScript.</li>
+            </ul>
+
+            <h3>Ruta de Aprendizaje</h3>
+
+            <ol>
+                <li>Preparar las herramientas de desarrollo.</li>
+                <li>Aprender los fundamentos del Front-End.</li>
+                <li>Aplicar los conocimientos en proyectos propios.</li>
+            </ol>
+
          </section>
-         
+
         <!-- 4.Tarjetas -->
         <section id="servicios">
             <h2>Guia para comenzar: </h2>
@@ -91,6 +128,8 @@
             <h2>Herramientas y tecnologías del desarrollo Front-End</h2>
             <p>Conoce la función de cada recurso y en qué etapa del desarrollo puedes utilizarlo.</p>
             <table>
+                
+                <!-- Headers columnas -->
                 <thead>
                     <tr>
                         <th scope="col">Recurso</th>
@@ -99,6 +138,7 @@
                         <th scope="col">Etapa</th>
                     </tr>
                 </thead>
+
 
                 <tbody>
                     <tr> <!--Vs Code-->
@@ -161,8 +201,79 @@
          
         <!-- 7.Preguntas frecuentes -->
          <section id="preguntas">
-            <h2>Preguntas Frecuentes: </h2>
-            <!-- Anadir preguntas de forma de acordeon -->
+            <h2>Preguntas Frecuentes(FAQ):</h2>
+
+            <!--Pregunta 1-->
+            <div class="faq-item">
+                <button
+                    type="button"
+                    class="faq-pregunta"
+                    aria-expanded="false"
+                    aria-controls="respuesta-1">
+
+                    ¿Qué es el desarrollo Front-End?
+                </button>
+                
+                <!-- Respuesta 1-->
+                <p class="faq-respuesta" id="respuesta-1">
+                    Es el área del desarrollo web encargada
+                    de construir la interfaz con la que
+                    interactúan los usuarios.
+                </p>
+            </div>
+
+                <!-- Pregunta 2 -->
+            <div class="faq-item">
+                <button
+                    type="button"
+                    class="faq-pregunta"
+                    aria-expanded="false"
+                    aria-controls="respuesta-2">
+
+                    ¿En qué orden debo aprender HTML, CSS y JavaScript?
+                </button> 
+
+                <!-- Respuesta 2-->
+                <p class="faq-respuesta" id="respuesta-2">Comienza con Html, continúa con CSS y finalmente aprende JavaScript.</p>
+            </div>
+
+                <!-- Pregunta 3 -->
+            <div class="faq-item">
+                <button
+                    type="button"
+                    class="faq-pregunta"
+                    aria-expanded="false"
+                    aria-controls="respuesta-3">
+
+                    ¿Necesito experiencia previa en programación?
+                </button>
+
+                <!-- Respuesta  3-->
+                <p class="faq-respuesta" id="respuesta-3">
+                    No. Puedes comenzar desde cero y desarrollar
+                    tus conocimientos mediante proyectos prácticos.
+                </p>
+            </div>
+
+                <!-- Pregunta 4 -->
+            <div class="faq-item">
+                <button
+                    type="button"
+                    class="faq-pregunta"
+                    aria-expanded="false"
+                    aria-controls="respuesta-4">
+
+                    ¿Qué herramientas necesito para comenzar?
+                </button>
+
+                <!-- Respuesta 4-->
+                <p class="faq-respuesta" id="respuesta-4">
+                    Un editor de código y un navegador web.
+                    GitHub y Figma pueden complementar
+                    tu proceso de aprendizaje. <!--Verificar esto-->
+                </p>
+            </div>
+
          </section>
          
         <!-- 8.Contacto -->
@@ -170,12 +281,50 @@
             <h2>Contacto</h2>
 
 
-            <form id="formulario-contacto" action="">
+            <form id="formulario-contacto">
+                
+                <!--Nombre-->
+                <label for="nombre">Nombre:</label><!--Nombre-->
+                <input type="text" id="nombre" name="nombre" placeholder="Escribe tu nombre" required>
 
-            </form> <!--Formulario-->
+                <!--Correo Electronico-->
+                <label for="correo">Correo electrónico:</label><!--Nombre-->
+                <input type="email" id="correo" name="correo" placeholder="ejemplo@correo.com" required>
 
+                <!--Horas Disponibles-->
+                <label for="horas">Horas disponibles por semana</label><!--Nombre-->
+                <input type="number" id="horas" name="horas" min="1" max="168" placeholder="Ej. 5 horas" required>
+
+                <!-- nivel de experiencia -->
+                <fieldset>
+                    <legend> Nivel de experiencia</legend>
+
+                    <input type="radio" name="nivel" id="principiante" value="principiante">
+                    <label for="principiante">Principiante</label>
+                    
+
+                    <input type="radio" name="nivel" id="intermedio" value="intermedio">
+                    <label for="intermedio">Intermedio</label>
+
+                    <input type="radio" name="nivel" id="avanzado" value="avanzado">
+                    <label for="avanzado">Avanzado</label>
+                </fieldset>
+
+                <!-- Pregunta o comentario -->
+                <label for="comentario">Pregunta o comentario:</label>
+                <textarea name="comentario" id="comentario" rows="5" placeholder="¿Qué te gustaría aprender?"></textarea>
+
+                <!-- Boton de enviar -->
+                <button type="submit">Enviar solicitud</button>
+                
+            </form>
+
+            <!-- Mensajes de validación -->
             <p id="aviso-formulario"></p>
-            <p id="lista-solicitudes"></p>
+
+            <!-- Solicitudes generadas mediante JavaScript -->
+            <ul id="lista-solicitudes"></ul>
+
         </section>
     </main>
 
