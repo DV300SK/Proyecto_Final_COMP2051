@@ -22,3 +22,4 @@ formulario.addEventListener("submit", (evento) => {
         // 4. Muestra un mensaje de éxito en el aviso y vacía el formulario
     }
 });
+
