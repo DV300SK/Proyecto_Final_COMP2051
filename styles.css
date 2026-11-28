@@ -8,7 +8,7 @@
     --color-fondo: #101827;
     --color-superficie: #1E293B; 
     --color-texto: #f1f5f9;
-    --color-acento: #d9d9d9;
+    --color-acento: #3B82F6;
 }
 
 body {
@@ -43,12 +43,421 @@ main > section {
 }
 
 
-/* ===== Encabezado y menú ===== */     
+/* ===== Encabezado y menú ===== */
+header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background-color: var(--color-fondo);
+    padding: 1rem 0;
+}
+
+nav {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    background-color: var(--color-superficie);
+    border-radius: 12px;
+    width: 90%;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+nav a {
+    color: var(--color-texto);
+    text-decoration: none;
+}
+
+.marca {
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
 /* ===== Hero ===== */
+
+#inicio {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;;
+}
+
+#inicio h1{
+    font-size: 2rem;
+    margin-top: 0;
+}
+
+#inicio > a {
+    display: inline-block;
+    color: var(--color-texto);
+    background-color: var(--color-acento); /*Cambiar este color*/
+    padding: 0.75rem 2rem;
+    border-radius: 8px;
+    text-decoration: none;
+    margin-top: 2rem;
+}
+
+/* ===== Sobre ===== */
+#sobre h2 {
+    font-size: 2rem;
+    margin-top: 0;
+}   
+
+#sobre figure {
+    margin: 1rem 0;
+}
+
+#sobre li {
+    margin-bottom: 0.5rem;
+}
 /* ===== Tarjetas ===== */
+.contenedor-tarjetas {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+}
+
+.tarjeta {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    
+    background-color: var(--color-fondo);
+    padding: 1.5rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+.tarjeta img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.tarjeta h3 {
+    font-size: 1.25rem;
+    margin-bottom: 0.5rem;
+}
+
+.tarjeta p{
+    margin-bottom: 1.5rem;
+}
+
+.tarjeta a{
+    display: block;
+    margin-top: auto;
+    padding: 0.75rem 1rem;
+
+    background-color: var(--color-acento);
+    color: var(--color-fondo);
+    border-radius: 8px;
+
+    text-align: center;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+/*Etiqueta Destacada*/
+.etiqueta {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+
+    background-color: var(--color-acento);
+    color: var(--color-fondo);
+
+    padding: 0.25rem 0.75rem;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    font-weight: 700;
+}   
 /* ===== Tabla, multimedia y preguntas frecuentes ===== */
+table { 
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+    margin-top: 1.5rem;
+    font-size: 0.8rem;
+}
+
+th, td {
+    padding: 0.5rem;
+    border: 1px solid var(--color-acento);
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+thead {
+    background-color: var(--color-acento);
+    color: var(--color-fondo)
+}
+
+/* Pseudo-clase estructural*/
+tbody tr:nth-child(even) {
+    background-color: var(--color-fondo);
+}
+/* ===== Multimedia ===== */
+
+/* ===== Preguntas Frecuentes ===== */
+
+.faq-item {
+    margin-bottom: 1.5rem;
+    background-color: var(--color-fondo);
+    border-radius: 8px;
+}
+
+.faq-pregunta {
+    width: 100%;
+    padding: 1rem;
+
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
+}
+
+.faq-pregunta::after {
+    content: " +";
+}   
+
+.faq-pregunta[aria-expanded=true]::after {
+    content: " -";
+}
+
+/*Estado cerrado*/
+.faq-respuesta {
+    max-height: 0;
+    overflow: hidden;
+    visibility: hidden;
+    opacity: 0;
+    margin: 0;
+    padding: 0 1rem;
+
+    transition: 
+        max-height 0.4s ease,
+        opacity 0.3s ease,
+        padding 0.3 ease,
+        visibility 0.4s;
+}
+
+/*Estado abierto*/
+.faq-respuesta.activa {
+    max-height: 30rem;
+    visibility: visible;
+    opacity: 1;
+    padding: 1rem;
+}
+
 /* ===== Formulario ===== */
+
+#formulario-contacto {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+#formulario-contacto > label {
+    font-weight: 600;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="number"],
+textarea {
+    width: 100%;
+    padding: 0.75rem;
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
+    border: 1px solid var(--color-acento);
+    border-radius: 6px;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: var(--color-acento);
+    opacity: 0.75;
+}
+
+textarea {
+    resize: vertical;
+}
+
+fieldset {
+    min-width: 0;
+    border: 1px solid var(--color-acento);
+    border-radius: 8px;
+    padding: 1rem;
+}
+
+legend {
+    font-weight: 600;
+}
+
+input[type="radio"] {
+    accent-color: var(--color-acento);
+}
+
+button[type="submit"], 
+#lista-solicitudes button {
+    background-color: var(--color-acento);
+    color: var(--color-fondo);
+
+    border: 0;
+    border-radius: 8px;
+    padding: 0.75rem 1.5rem;
+    font-weight: 600;
+}
+
+button[type="submit"] {
+    margin-top: 1rem;
+}
+
+/* Validacion controlada por Javascript*/
+#correo.campo-invalido {
+    border: 2px dashed var(--color-acento);
+    outline: 2px solid var(--color-acento);
+    outline-offset: 2px;
+}
+
+#aviso-formulario {
+    font-weight: 600;
+    margin-top: 1rem;
+}
+
+#lista-solicitudes {
+    list-style: none;
+    padding: 0;
+}
+
+#lista-solicitudes li {
+    background-color: var(--color-fondo);
+    padding: 1rem;
+    margin-bottom: 1rem;
+    border-radius: 8px;
+    overflow-wrap: anywhere;
+}
+
+#lista-solicitudes button {
+    display: block;
+    margin-top: 1rem;
+}
+
+/* ===== Footer ===== */
+footer {
+    background-color: var(--color-superficie);
+    padding: 2rem 1rem;
+    text-align: center;
+} 
+
+footer p {
+    margin: 0;
+}
+
 /* ===== Diseño responsivo (mobile-first) ===== */
-@media (min-width: 768px) { /* tableta */ }
-@media (min-width: 1024px) { /* escritorio */ }
+@media (min-width: 768px) {
+    main > section {
+        padding: 2rem;
+    }
+
+    #inicio h1 {
+        font-size: 2.5rem;
+    }
+
+    .contenedor-tarjetas {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    table {
+        font-size: 1rem;
+    }
+
+    th, td{ 
+        padding: 1rem;
+    }
+
+    #formulario-contacto {
+        max-width: 700px;
+        margin: auto;
+    }
+}
+
+/*Escritorio*/
+@media (min-width: 1024px) {
+    nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+        max-height: none;
+        overflow-y: visible;
+    }
+
+    main > section {
+        scroll-margin-top: 10rem;
+    }
+    
+    #inicio {
+        min-height: 50vh;
+        padding: 4rem;
+    }
+
+    #inicio h1 {
+        font-size: 3rem;
+    }
+
+    .contenedor-tarjetas {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+}
 /* ===== Efectos y movimiento reducido ===== */
+
+button,
+.tarjeta,
+.tarjeta a,
+#inicio > a{
+    transition: transform 0.25s ease,
+    opacity 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.tarjeta:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+}
+
+button:hover,
+.tarjeta a:hover,
+#inicio > a:hover {
+    transform: translateY(-2px);
+}
+
+/*Animacion del Hero*/
+@keyframes entrada-hero {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/*Accesibilidad: movimiento reducido*/
+@media (prefers-reduced-motion: reduce) {
+      *,
+    *::before,
+    *::after {
+        animation: none;
+        transition: none;
+    }
+
+    .tarjeta:hover,
+    button:hover,
+    .tarjeta a:hover,
+    #inicio > a:hover {
+        transform: none;
+    }
+}
