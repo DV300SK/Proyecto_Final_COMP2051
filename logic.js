@@ -1,4 +1,8 @@
+
+
 // ===== Formulario de contacto =====
+const nombre = document.querySelector("#nombre");
+const horas = document.querySelector("#horas");
 const formulario = document.querySelector("#formulario-contacto");
 const correo = document.querySelector("#correo");
 const comentario = document.querySelector("#comentario");
@@ -13,13 +17,49 @@ correo.addEventListener("input", () => {
 // Envío del formulario (requisitos 30 y 31)
 formulario.addEventListener("submit", (evento) => {
     evento.preventDefault(); // evita que la página se recargue
-    if (comentario.value.length < 10) {
+    
+    // Obtener el nivel seleccionado
+    const nivel = document.querySelector('input[name=nivel]:checked');
+
+    if (comentario.value.trim().length < 10) {
         aviso.textContent = "El comentario debe tener al menos 10 caracteres.";
+    } else if (!nivel){
+        aviso.textContent = "Debes seleccionar un nivel de experiencia.";
     } else {
-        // 1. Crea un <li> con createElement() y escribe los datos con textContent
-        // 2. Crea un <button> "Eliminar" que, al hacer clic, borre el <li> con remove()
-        // 3. Añade el botón al <li> y el <li> a la lista con append()
-        // 4. Muestra un mensaje de éxito en el aviso y vacía el formulario
+        
+        //Crear nueva solicitud
+        const solicitud = document.createElement("li");
+        solicitud.textContent = `
+            Nombre: ${nombre.value}
+            | Correo: ${correo.value}
+            | Horas disponibles: ${horas.value}
+            | Nivel: ${nivel.value}
+            | Comentario: ${comentario.value.trim()}
+
+        `;
+        
+        // Boton de eliminar
+        const botonEliminar = document.createElement("button");
+        botonEliminar.textContent = "Eliminar";
+        botonEliminar.type = "button";
+
+        //Eliminar solicitud
+        botonEliminar.addEventListener("click", () => {
+            solicitud.remove();
+        });
+
+        //Añadir los elementos al DOM
+        solicitud.append(botonEliminar);
+        lista.append(solicitud);
+
+        //Mensaje de exito
+        aviso.textContent = "Solicitud registrada correctamente";
+
+        //Vaciar formulario
+        formulario.reset();
+
+        //Limpiar el estilo de validacion del correo
+        correo.classList.remove("campo-invalido");
     }
 });
 
