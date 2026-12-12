@@ -63,3 +63,43 @@ formulario.addEventListener("submit", (evento) => {
     }
 });
 
+// ===== Preguntas Frecuentes FAQ =====
+
+//Seleccionar todos los botones del FAQ
+const preguntas = document.querySelectorAll(".faq-pregunta");
+
+preguntas.forEach((pregunta) => {
+
+    // Obtener la respuesta asociada a la pregunta
+    const idRespuesta = pregunta.getAttribute("aria-controls");
+    const respuesta = document.querySelector(`#${idRespuesta}`); 
+
+    // Alternar el estado de la respuesta   
+    pregunta.addEventListener("click", () => {
+        const abierta = respuesta.classList.toggle("activa");
+
+        // Actualizar el estado de accesibilidad del boton
+        pregunta.setAttribute("aria-expanded", abierta)
+    });
+});
+
+// Cerrar todas las respuestas con escape
+
+// Cerrar todas las respuestas con Escape (requisito 27)
+document.addEventListener("keydown", (evento) => {
+    if (evento.key === "Escape") {
+
+        preguntas.forEach((pregunta) => {
+
+            // Obtener la respuesta correspondiente
+            const idRespuesta = pregunta.getAttribute("aria-controls");
+            const respuesta = document.querySelector(`#${idRespuesta}`);
+
+            // Cerrar la respuesta
+            respuesta.classList.remove("activa");
+
+            // Restablecer el estado del botón
+            pregunta.setAttribute("aria-expanded", "false");
+        });
+    }
+});
