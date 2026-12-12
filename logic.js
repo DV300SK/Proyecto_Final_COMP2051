@@ -103,3 +103,17 @@ document.addEventListener("keydown", (evento) => {
         });
     }
 });
+
+// ===== Menu Hamburguesa =====
+
+// Seleccionar los elementos del menú
+const menuToggle = document.querySelector(".menu-toggle");
+const menuNav = document.querySelector(".menu-nav");
+
+// Alternar el estado del menú
+menuToggle.addEventListener("click", () => {
+    const abierto = menuNav.classList.toggle("activa");
+
+    // Actualizar el atributo de accesibilidad
+    menuToggle.setAttribute("aria-expanded", abierto);
+});

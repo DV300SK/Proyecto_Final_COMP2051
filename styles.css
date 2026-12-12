@@ -54,7 +54,8 @@ header {
 
 nav {
     display: flex;
-    flex-direction: column;
+    flex-direction: row;
+    flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
     gap: 1rem;
@@ -69,6 +70,13 @@ nav {
 nav a {
     color: var(--color-texto);
     text-decoration: none;
+    padding: 5px;
+    transition: background-color 0.3s ease;
+}
+
+nav a:hover {
+    background-color: var(--color-acento);
+    border-radius: 8px;
 }
 
 .marca {
@@ -76,6 +84,45 @@ nav a {
     font-weight: 700;
 }
 
+/* Boton del menu hamburguesa */
+.menu-toggle {
+    background: transparent;
+    border: none;
+    color: var(--color-texto);
+    font-size: 1.5rem;
+    cursor: pointer;
+    padding: 0.5rem;
+}
+
+.menu-toggle:focus-visible {
+    outline: 2px solid var(--color-texto);
+    outline-offset: 3px;
+}
+
+/* Menu abierto */
+.menu-nav.activa {
+    max-height: 500px;
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Menu cerrado */
+.menu-nav {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    width: 100%;
+
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    visibility: hidden;
+
+    transition: max-height 0.3s ease,
+                opacity 0.3s ease,
+                visibility 0.3s;
+}
 /* ===== Hero ===== */
 
 #inicio {
@@ -260,10 +307,15 @@ tbody tr:nth-child(even) {
 .faq-pregunta {
     width: 100%;
     padding: 1rem;
-    
 
     background-color: var(--color-fondo);
     color: var(--color-texto);
+
+    /* Tipografia */
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+    gap: 1rem;
 
     cursor: pointer;
     text-align: left;
@@ -271,6 +323,11 @@ tbody tr:nth-child(even) {
     justify-content: space-between;
     align-items: center;
     border-radius: 8px;
+    transition: background-color 0.3s ease;
+}
+
+.faq-pregunta:hover {
+    background-color: rgba(128, 128, 128, 0.1);
 }
 
 .faq-pregunta:focus-visible {
@@ -453,11 +510,25 @@ footer p {
 /*Escritorio*/
 @media (min-width: 1024px) {
     nav {
-        flex-direction: row;
-        flex-wrap: wrap;
-        max-height: none;
-        overflow-y: visible;
+        flex-wrap: nowrap;
     }
+
+    .menu-toggle {
+        display: none;
+    }
+
+    .menu-nav,
+    .menu-nav.activa {
+        flex-direction: row;
+        justify-content: flex-end;
+        width: auto;
+        max-height: none;
+        opacity: 1;
+        visibility: visible;
+        overflow: visible;
+        transition: none;
+    }
+
 
     main > section {
         scroll-margin-top: 10rem;
@@ -517,8 +588,8 @@ button:hover,
       *,
     *::before,
     *::after {
-        animation: none;
-        transition: none;
+        animation: none !important;
+        transition: none !important;
     }
 
     .tarjeta:hover,
