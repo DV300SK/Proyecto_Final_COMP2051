@@ -41,10 +41,10 @@
              <h2>Sobre esta pagina: </h2>
              
              <figure> <!--Falta imagen-->
-                <img src="" alt="">
+                <img src="imagenes/pexels-apple-1839046_1920.jpg" alt="Imagen de un monitor con codigo">
                 
                 <figcaption> 
-
+                    Imagen de Pexels, obtenida de Pixabay.
                 </figcaption>
              </figure>
 
@@ -204,10 +204,25 @@
         <!-- 6.Multimedia -->
          <section id="multimedia">
             <h2>multimedia</h2>
-            <p></p>
-            <!-- Anadir video o foto -->
-             <!-- anadir un iframe, maybe de un video de BroCode -->
-         </section>
+            <p>
+                Disfruta de música instrumental mientras exploras
+                los recursos para aprender desarrollo Front-End.
+            </p>
+
+            <!--Audio-->
+            <audio controls>
+                <source src="media/lux-aeterna-blivin-dark-ambient-639425.mp3" type="audio/mpeg">
+                tu navegador no soporta la reproduccion de audio
+            </audio>
+
+            
+             <!-- Iframe -->
+            <!--Video HTML y CSS-->
+             <iframe width="560" height="315" src="https://www.youtube.com/embed/HGTJBPNC-Gw?si=Xv7uSGhzdZJZX8Vj" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            <!--Video JavaScript-->
+            <iframe width="560" height="315" src="https://www.youtube.com/embed/lfmg-EJ8gm4?si=WQHaqYmJW1JGiM1X" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+
+        </section>
          
         <!-- 7.Preguntas frecuentes -->
          <section id="preguntas">
@@ -339,9 +354,76 @@
     </main>
 
     <!-- 9.Pie de pagina -->
-    <footer>
-        <p>&copy; 2026 Front-End Quickstart</p>
-    </footer>
     
+<!-- 9. Pie de página -->
+<footer>
+
+    <div class="footer-info">
+        <h3>Front-End Quickstart</h3>
+        <p>Guía introductoria al desarrollo Front-End.</p>
+    </div>
+
+    <!-- Recursos externos -->
+    <div class="footer-recursos">
+        <h3>Recursos educativos:</h3>
+
+        <a href="https://www.w3schools.com/"
+           target="_blank"
+           rel="noopener noreferrer">
+            W3Schools
+        </a>
+    </div>
+
+    <!-- Créditos -->
+    <div class="footer-creditos">
+        <h3>Créditos multimedia:</h3>
+
+        <ul>
+            <li>Imagen de Sobre: Pexels, vía Pixabay.</li>
+
+            <li>    
+                Iconos de Visual Studio Code, GitHub, Figma,
+                HTML, CSS y JavaScript obtenidos de
+                
+                <a href="https://dashboardicons.com/"
+                target="_blank"
+                rel="noopener noreferrer">
+                    Dashboard Icons
+                </a>.
+
+            </li>
+
+            <li>Audio: Lux Aeterna - Dark Ambient,
+                Lux Aeterna, via Pixabay.</li>
+
+            <li>
+                Video de HTML y CSS:
+                <a href="https://www.youtube.com/watch?v=HGTJBPNC-Gw"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    YouTube
+                </a>
+                - Bro Code.
+            </li>
+
+            <li>
+                Video de JavaScript:
+                <a href="https://www.youtube.com/watch?v=lfmg-EJ8gm4"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    YouTube
+                </a>
+                - Bro Code.
+            </li>
+        </ul>
+    </div>
+
+    <!-- Copyright -->
+    <p class="footer-copyright">
+        &copy; 2026 Front-End Quickstart
+    </p>
+
+</footer>
+
 </body>
 </html>
