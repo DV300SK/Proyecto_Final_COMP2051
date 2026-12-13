@@ -117,3 +117,11 @@ menuToggle.addEventListener("click", () => {
     // Actualizar el atributo de accesibilidad
     menuToggle.setAttribute("aria-expanded", abierto);
 });
+
+//Cerrar el menu con Escape
+document.addEventListener("keydown", (evento) => {
+    if (evento.key == "Escape") {
+        menuNav.classList.remove("activa");
+        menuToggle.setAttribute("aria-expanded", "false");
+    }
+});

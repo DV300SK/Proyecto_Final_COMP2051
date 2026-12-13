@@ -129,7 +129,18 @@ nav a:hover {
     display: flex;
     flex-direction: column;
     justify-content: center;
-    align-items: flex-start;;
+    align-items: flex-start;
+
+    /* imagen */
+    background-image: 
+   linear-gradient(
+        to right,
+        rgba(0, 0, 0, 0.85),
+        rgba(0, 0, 0, 0.85)
+    ),
+    url(imagenes/jamesmarkosborne-code-1076536.jpg);
+    background-size: cover;
+    background-position: center;
 }
 
 #inicio h1{
@@ -588,8 +599,8 @@ button:hover,
       *,
     *::before,
     *::after {
-        animation: none !important;
-        transition: none !important;
+        animation: none;
+        transition: none;
     }
 
     .tarjeta:hover,
